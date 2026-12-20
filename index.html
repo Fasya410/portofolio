@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khilfa Fasya Najla — Portofolio &amp; Profil</title>
+  <meta
+    name="description"
+    content="Portofolio Khilfa Fasya Najla — Mahasiswa S1 Sains Data Telkom University, Data Analytics, Business Intelligence, AI, dan Digital Marketing."
+  />
+
+  <!-- Google Fonts: Poppins (Heading) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: '#FFFCF8',
+              ink: '#2A2126',
+              muted: '#66565E',
+              hairline: '#F3E5EA',
+              blush: {
+                50: '#FFF5F8',
+                100: '#FCE7EF',
+                200: '#F8CEE0',
+                300: '#F1AAC8',
+                500: '#D96B96',
+                700: '#9E3D64',
+              },
+              butter: {
+                50: '#FFFDF0',
+                100: '#FFF7D4',
+                200: '#FCEBA3',
+                300: '#F6DC72',
+                500: '#C99F1D',
+                700: '#775C09',
+              },
+            },
+            fontFamily: {
+              display: ['Poppins', 'system-ui', 'sans-serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              card: '0 2px 14px -4px rgba(158, 61, 100, 0.08), 0 1px 3px rgba(42, 33, 38, 0.04)',
+              soft: '0 10px 30px -10px rgba(158, 61, 100, 0.14)',
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #FFFCF8;
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(252, 231, 239, 0.65) 0%, transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(255, 247, 212, 0.7) 0%, transparent 30%);
+      color: #2A2126;
+    }
+
+    /* Aman: konten tetap terlihat secara default jika JS/CDN bermasalah */
+    .reveal {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Background default banner pink–kuning bertitik jika banner-khilfa.jpeg belum ada */
+    .banner-pattern {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.65) 1.5px, transparent 1.5px),
+        linear-gradient(125deg, #F8CEE0 0%, #FCE7EF 42%, #FFF7D4 78%, #FCEBA3 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    @media print {
+      header, #mobileMenu, #toast, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .reveal, .reveal.reveal-pending {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .shadow-card, .shadow-soft {
+        box-shadow: none !important;
+      }
+      section, aside > div {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-ink">
+
+  <!-- ===================== STICKY NAVBAR ===================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blush-200 to-butter-200 flex items-center justify-center font-display font-bold text-sm text-ink shadow-sm transition-transform group-hover:scale-105 select-none">
+          KF
+        </span>
+        <div class="leading-tight hidden sm:block">
+          <p class="font-display font-semibold text-sm text-ink">Khilfa Fasya Najla</p>
+          <p class="text-[11px] text-muted">Data Science &amp; Analytics</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-0.5 text-sm font-medium text-muted">
+        <a href="#tentang" data-i18n="navAbout" class="nav-link px-3 py-1.5 rounded-lg hover:bg-blush-50 hover:text-blush-700 transition-colors">Tentang</a>
+        <a href="#aktivitas" data-i18n="navActivity" class="nav-link px-3 py-1.5 rounded-lg hover:bg-blush-50 hover:text-blush-700 transition-colors">Aktivitas</a>
+        <a href="#pengalaman" data-i18n="navExp" class="nav-link px-3 py-1.5 rounded-lg hover:bg-blush-50 hover:text-blush-700 transition-colors">Pengalaman</a>
+        <a href="#proyek" data-i18n="navProjects" class="nav-link px-3 py-1.5 rounded-lg hover:bg-blush-50 hover:text-blush-700 transition-colors">Proyek</a>
+        <a href="#organisasi" data-i18n="navOrg" class="nav-link px-3 py-1.5 rounded-lg hover:bg-blush-50 hover:text-blush-700 transition-colors">Organisasi</a>
+        <a href="#pencapaian" data-i18n="navAwards" class="nav-link px-3 py-1.5 rounded-lg hover:bg-blush-50 hover:text-blush-700 transition-colors">Pencapaian</a>
+      </nav>
+
+      <!-- Actions: Language Switcher + Contact + Mobile Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div
+          class="inline-flex items-center p-0.5 rounded-full bg-blush-50 border border-hairline"
+          role="group"
+          aria-label="Pilih bahasa / Language switcher"
+        >
+          <button
+            type="button"
+            data-lang-btn="id"
+            onclick="setLanguage('id')"
+            aria-pressed="true"
+            class="lang-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-700 text-white transition-colors"
+          >
+            ID
+          </button>
+          <button
+            type="button"
+            data-lang-btn="en"
+            onclick="setLanguage('en')"
+            aria-pressed="false"
+            class="lang-btn px-2.5 py-1 rounded-full text-[11px] font-medium text-muted hover:text-blush-700 transition-colors"
+          >
+            EN
+          </button>
+        </div>
+
+        <a
+          href="mailto:khilfafasyanajla@gmail.com"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blush-700 text-white text-xs font-semibold hover:bg-blush-500 transition-colors shadow-sm"
+        >
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span data-i18n="navContact">Hubungi</span>
+        </a>
+
+        <button
+          id="menuBtn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          class="lg:hidden p-2 rounded-xl border border-hairline bg-white text-ink hover:bg-blush-50 transition-colors"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-hairline bg-white/95 backdrop-blur-md">
+      <nav class="px-4 py-3 flex flex-col gap-1 text-sm font-medium text-muted">
+        <a href="#tentang" data-i18n="navAbout" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Tentang</a>
+        <a href="#aktivitas" data-i18n="mobActivity" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Aktivitas &amp; Sorotan</a>
+        <a href="#pengalaman" data-i18n="navExp" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Pengalaman</a>
+        <a href="#proyek" data-i18n="navProjects" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Proyek</a>
+        <a href="#pendidikan" data-i18n="navEdu" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Pendidikan</a>
+        <a href="#organisasi" data-i18n="mobOrg" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Kepemimpinan &amp; Organisasi</a>
+        <a href="#pencapaian" data-i18n="mobAwards" class="mobile-link px-3 py-2 rounded-lg hover:bg-blush-50 hover:text-blush-700">Penghargaan &amp; Sertifikasi</a>
+        <a href="#kontak-sidebar" data-i18n="mobContactSkills" class="mobile-link px-3 py-2 rounded-lg hover:bg-butter-100 hover:text-butter-700">Kontak &amp; Keahlian</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN LINKEDIN-STYLE LAYOUT ===================== -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ============ KOLOM KIRI / UTAMA (8 COLS) ============ -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- 1. HERO PROFILE CARD -->
+        <section class="bg-white rounded-3xl border border-hairline shadow-card overflow-hidden reveal">
+          <!-- Cover Banner (FOTO 2: KOLASE BANNER .jpeg, rasio 4:1 agar tidak terpotong) -->
+          <div class="w-full aspect-[4/1] banner-pattern relative overflow-hidden">
+            <img
+              id="bannerPhoto"
+              src="banner-khilfa.jpeg"
+              alt="Banner kolase kegiatan Khilfa Fasya Najla"
+              class="absolute inset-0 w-full h-full object-cover object-left"
+            />
+          </div>
+
+          <!-- Profile Info Body -->
+          <div class="px-5 sm:px-7 pb-6">
+            <!-- Avatar Row (FOTO 1: PROFIL LINGKARAN .jpeg) -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-9 sm:-mt-12 mb-4 relative z-10">
+              <div class="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1 bg-white shadow-soft shrink-0 sm:-ml-4">
+                <img
+                  id="profilePhoto"
+                  src="foto-khilfa.jpeg"
+                  alt="Foto Profil Khilfa Fasya Najla"
+                  class="w-full h-full rounded-full object-cover object-top"
+                />
+                <div
+                  id="profileFallback"
+                  class="hidden w-full h-full rounded-full bg-gradient-to-br from-blush-100 via-butter-100 to-blush-200 flex flex-col items-center justify-center border border-blush-200 select-none"
+                >
+                  <span class="font-display font-bold text-xl sm:text-3xl text-blush-700 tracking-tight leading-none">KN</span>
+                  <span class="hidden sm:block text-[9px] font-medium text-muted mt-0.5">foto-khilfa.jpeg</span>
+                </div>
+              </div>
+
+              <!-- Current Institution Pills -->
+              <div class="flex flex-col gap-1.5 text-xs text-muted sm:items-end">
+                <div class="inline-flex items-center gap-2 font-medium text-ink">
+                  <span class="w-6 h-6 rounded-lg bg-blush-100 text-blush-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span data-i18n="heroPill1">Telkom University • S1 Sains Data</span>
+                </div>
+                <div class="inline-flex items-center gap-2 font-medium text-ink">
+                  <span class="w-6 h-6 rounded-lg bg-butter-100 text-butter-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span data-i18n="heroPill2">Asisten Dosen AI &amp; Marketing Crew</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Name, Status Badges & Headline -->
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+                  Khilfa Fasya Najla
+                </h1>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-butter-100 text-butter-700 text-[11px] font-semibold">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="heroGpa">IPK 3.54/4.00</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blush-50 border border-blush-100 text-[11px] font-medium text-blush-700">
+                  <span class="w-2 h-2 rounded-full bg-blush-500 animate-pulse"></span>
+                  <span data-i18n="heroBadge">Terbuka untuk Peluang Data &amp; BI</span>
+                </span>
+              </div>
+              <p data-i18n="heroHeadline" class="text-sm sm:text-base text-ink/90 leading-relaxed max-w-2xl">
+                Mahasiswa Data Science di Telkom University • Data Analytics, Business Intelligence &amp; AI • Ex-Intern Jakarta Tuition Centre (JTC) • Mengubah data kompleks menjadi dampak bisnis yang terukur
+              </p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs sm:text-sm text-muted">
+                <span class="inline-flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blush-500"></i>
+                  Bandung, Indonesia
+                </span>
+                <button
+                  type="button"
+                  onclick="copyText('khilfafasyanajla@gmail.com', 'toastEmail')"
+                  class="inline-flex items-center gap-1 text-blush-700 font-medium hover:underline"
+                >
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  khilfafasyanajla@gmail.com
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5 mt-5 no-print">
+              <a
+                href="https://www.linkedin.com/in/khilfa-fasya-najla"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-sm font-semibold hover:bg-blush-500 transition-colors shadow-sm"
+              >
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span data-i18n="btnLinkedIn">Terhubung di LinkedIn</span>
+              </a>
+              <a
+                href="https://wa.me/6282249278506"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-butter-100 text-butter-700 border border-butter-200 text-sm font-semibold hover:bg-butter-200 transition-colors"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="btnMessage">Kirim Pesan</span>
+              </a>
+              <button
+                type="button"
+                onclick="window.print()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-ink border border-hairline text-sm font-medium hover:bg-blush-50 transition-colors"
+              >
+                <i data-lucide="printer" class="w-4 h-4 text-muted"></i>
+                <span data-i18n="btnPdf">Simpan PDF</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TENTANG / ABOUT -->
+        <section id="tentang" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2">
+              <span class="w-2 h-6 rounded-full bg-gradient-to-b from-blush-300 to-butter-300"></span>
+              <span data-i18n="aboutTitle">Tentang</span>
+            </h2>
+          </div>
+          <p data-i18n-html="aboutText" class="text-sm sm:text-[15px] text-ink/85 leading-relaxed">
+            Mahasiswa Data Science S1 di Telkom University (IPK: <strong>3.54/4.00</strong>) yang berorientasi pada nilai, mengintegrasikan analitik teknis, strategi bisnis, dan eksekusi pertumbuhan digital. Memiliki rekam jejak dalam inovasi bisnis melalui inisiatif tingkat nasional serta telah menjalankan <strong>lebih dari 10 proyek komunikasi pemasaran dan digital marketing</strong>. Berpengalaman menghadirkan dashboard analitik dan sistem prediktif menggunakan Python, Go, C++, SQL, dan berbagai framework Machine Learning, serta berdedikasi mengubah data kompleks menjadi keputusan bisnis yang terukur.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+            <div class="rounded-2xl bg-blush-50 border border-blush-100 p-3">
+              <p data-i18n="focus1Label" class="text-[11px] font-medium text-blush-700">Fokus 01</p>
+              <p class="text-xs sm:text-sm font-semibold text-ink mt-0.5">Data Analytics</p>
+            </div>
+            <div class="rounded-2xl bg-butter-50 border border-butter-200 p-3">
+              <p data-i18n="focus2Label" class="text-[11px] font-medium text-butter-700">Fokus 02</p>
+              <p class="text-xs sm:text-sm font-semibold text-ink mt-0.5">Business Intelligence</p>
+            </div>
+            <div class="rounded-2xl bg-blush-50 border border-blush-100 p-3">
+              <p data-i18n="focus3Label" class="text-[11px] font-medium text-blush-700">Fokus 03</p>
+              <p class="text-xs sm:text-sm font-semibold text-ink mt-0.5">AI &amp; Predictive ML</p>
+            </div>
+            <div class="rounded-2xl bg-butter-50 border border-butter-200 p-3">
+              <p data-i18n="focus4Label" class="text-[11px] font-medium text-butter-700">Fokus 04</p>
+              <p class="text-xs sm:text-sm font-semibold text-ink mt-0.5">Digital Growth</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. AKTIVITAS & SOROTAN -->
+        <section id="aktivitas" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2">
+                <span class="w-2 h-6 rounded-full bg-gradient-to-b from-butter-300 to-blush-300"></span>
+                <span data-i18n="actTitle">Aktivitas &amp; Sorotan</span>
+              </h2>
+              <p data-i18n="actSub" class="text-xs text-muted mt-0.5">Cuplikan proyek, kompetisi, dan peran komunitas terbaru</p>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter aktivitas">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="filterAll" class="activity-tab px-3 py-1.5 rounded-full text-xs font-semibold bg-blush-700 text-white transition-colors shrink-0">Semua</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="proyek" data-i18n="filterProject" class="activity-tab px-3 py-1.5 rounded-full text-xs font-medium bg-blush-50 text-muted hover:bg-blush-100 transition-colors shrink-0">Proyek</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="kompetisi" data-i18n="filterComp" class="activity-tab px-3 py-1.5 rounded-full text-xs font-medium bg-blush-50 text-muted hover:bg-blush-100 transition-colors shrink-0">Kompetisi</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="event" data-i18n="filterEvent" class="activity-tab px-3 py-1.5 rounded-full text-xs font-medium bg-blush-50 text-muted hover:bg-blush-100 transition-colors shrink-0">Event</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="activityGrid">
+            <!-- Card 1 -->
+            <article data-category="kompetisi" class="activity-card group rounded-2xl border border-hairline overflow-hidden bg-cream hover:border-blush-200 transition-all hover:-translate-y-0.5 flex flex-col">
+              <div class="h-32 bg-gradient-to-br from-butter-100 via-butter-200/60 to-blush-100 p-4 flex flex-col justify-between">
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-butter-700 text-[10px] font-semibold">
+                  <i data-lucide="trophy" class="w-3 h-3"></i>
+                  <span data-i18n="act1Badge">Juara 1 • ADIKARA</span>
+                </span>
+                <p data-i18n="act1Title" class="font-display font-semibold text-sm text-ink">BUG OUT! &amp; Finalis Data Mining</p>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <p data-i18n="act1Desc" class="text-xs text-muted leading-relaxed">
+                  Meraih Juara 1 Kategori Entrepreneur dan Finalis Kategori Data Mining di ADIKARA Fakultas Informatika Telkom University.
+                </p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-hairline text-[11px] text-muted">
+                  <span data-i18n="dateJan2026">Januari 2026</span>
+                  <span data-i18n="catComp" class="text-blush-700 font-medium">Kompetisi</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article
+              data-category="proyek"
+              role="button"
+              tabindex="0"
+              data-project-trigger="jtc"
+              class="activity-card group rounded-2xl border border-hairline overflow-hidden bg-cream hover:border-blush-200 transition-all hover:-translate-y-0.5 flex flex-col cursor-pointer"
+            >
+              <div class="h-32 bg-gradient-to-br from-blush-100 via-blush-50 to-butter-100 p-4 flex flex-col justify-between">
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-blush-700 text-[10px] font-semibold">
+                  <i data-lucide="layout-dashboard" class="w-3 h-3"></i>
+                  <span data-i18n="act2Badge">Proyek Magang</span>
+                </span>
+                <p class="font-display font-semibold text-sm text-ink">Tutor Analytics Dashboard (JTC)</p>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <p data-i18n="act2Desc" class="text-xs text-muted leading-relaxed">
+                  Dashboard interaktif berbasis SQL &amp; pelacakan jadwal live untuk manajemen tutor real-time serta evaluasi UX website.
+                </p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-hairline text-[11px] text-muted">
+                  <span data-i18n="dateAugSepShort">Agu – Sep 2026</span>
+                  <span data-i18n="viewDetail" class="text-blush-700 font-medium group-hover:underline">Lihat detail →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article
+              data-category="proyek"
+              role="button"
+              tabindex="0"
+              data-project-trigger="edumetrix"
+              class="activity-card group rounded-2xl border border-hairline overflow-hidden bg-cream hover:border-blush-200 transition-all hover:-translate-y-0.5 flex flex-col cursor-pointer"
+            >
+              <div class="h-32 bg-gradient-to-br from-blush-200/60 via-blush-100 to-butter-50 p-4 flex flex-col justify-between">
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-blush-700 text-[10px] font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i> AI Laboratory
+                </span>
+                <p class="font-display font-semibold text-sm text-ink">AI-powered EduMetrix</p>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <p data-i18n="act3Desc" class="text-xs text-muted leading-relaxed">
+                  Model prediktif Linear Regression (10+ variabel) dalam aplikasi web Streamlit + OpenAI API untuk 30+ profil siswa.
+                </p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-hairline text-[11px] text-muted">
+                  <span data-i18n="dateFeb2026">Februari 2026</span>
+                  <span data-i18n="viewDetail" class="text-blush-700 font-medium group-hover:underline">Lihat detail →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-category="event" class="activity-card group rounded-2xl border border-hairline overflow-hidden bg-cream hover:border-blush-200 transition-all hover:-translate-y-0.5 flex flex-col">
+              <div class="h-32 bg-gradient-to-br from-butter-50 via-butter-100 to-blush-100 p-4 flex flex-col justify-between">
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-butter-700 text-[10px] font-semibold">
+                  <i data-lucide="users" class="w-3 h-3"></i>
+                  <span data-i18n="act4Badge">Ketua Pelaksana</span>
+                </span>
+                <p class="font-display font-semibold text-sm text-ink">Data Science x NoLimit Indonesia</p>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <p data-i18n="act4Desc" class="text-xs text-muted leading-relaxed">
+                  Memimpin eksekusi workshop teknis HIMADS yang berhasil meningkatkan literasi data peserta sebesar 30%.
+                </p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-hairline text-[11px] text-muted">
+                  <span>2025 – 2026</span>
+                  <span data-i18n="catEvent" class="text-butter-700 font-medium">Event</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article
+              data-category="kompetisi"
+              role="button"
+              tabindex="0"
+              data-project-trigger="bugout"
+              class="activity-card group rounded-2xl border border-hairline overflow-hidden bg-cream hover:border-blush-200 transition-all hover:-translate-y-0.5 flex flex-col cursor-pointer"
+            >
+              <div class="h-32 bg-gradient-to-br from-butter-200/70 via-blush-50 to-blush-100 p-4 flex flex-col justify-between">
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-butter-700 text-[10px] font-semibold">
+                  <i data-lucide="rocket" class="w-3 h-3"></i> P2MW Telkom Univ
+                </span>
+                <p class="font-display font-semibold text-sm text-ink">BUG OUT! Gamified Board Game</p>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <p data-i18n="act5Desc" class="text-xs text-muted leading-relaxed">
+                  Lolos seleksi internal P2MW dengan pemodelan keuangan COGS/HPP, arus kas, P&amp;L, serta strategi go-to-market.
+                </p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-hairline text-[11px] text-muted">
+                  <span data-i18n="dateMay2026">Mei 2026</span>
+                  <span data-i18n="viewDetail" class="text-blush-700 font-medium group-hover:underline">Lihat detail →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-category="event" class="activity-card group rounded-2xl border border-hairline overflow-hidden bg-cream hover:border-blush-200 transition-all hover:-translate-y-0.5 flex flex-col">
+              <div class="h-32 bg-gradient-to-br from-blush-100 via-butter-100/80 to-blush-50 p-4 flex flex-col justify-between">
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-blush-700 text-[10px] font-semibold">
+                  <i data-lucide="heart-handshake" class="w-3 h-3"></i>
+                  <span data-i18n="act6Badge">Komunitas &amp; Orientasi</span>
+                </span>
+                <p class="font-display font-semibold text-sm text-ink">PKKMB 2025 &amp; BERDIKTA</p>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <p data-i18n="act6Desc" class="text-xs text-muted leading-relaxed">
+                  Merancang rundown 20+ acara orientasi untuk 8.000+ mahasiswa baru serta edukasi literasi data bagi siswa SMA.
+                </p>
+                <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-hairline text-[11px] text-muted">
+                  <span>2025 – 2026</span>
+                  <span data-i18n="catEvent" class="text-butter-700 font-medium">Event</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. PENGALAMAN PROFESIONAL -->
+        <section id="pengalaman" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2 mb-5">
+            <span class="w-2 h-6 rounded-full bg-gradient-to-b from-blush-300 to-butter-300"></span>
+            <span data-i18n="expTitle">Pengalaman Profesional</span>
+          </h2>
+
+          <div class="space-y-6 divide-y divide-hairline">
+            <!-- Grouped Company: Marketing Crew -->
+            <div class="pt-1">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blush-100 to-butter-100 border border-blush-200 flex items-center justify-center font-display font-bold text-xs text-blush-700 shrink-0 select-none">
+                  MC
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-display font-semibold text-base text-ink">Marketing Crew Telkom University</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-butter-100 text-butter-700 text-[10px] font-semibold">Best Staff 2025</span>
+                  </div>
+                  <p data-i18n="expMcMeta" class="text-xs text-muted">Paruh Waktu • Bandung, Indonesia</p>
+
+                  <div class="mt-4 ml-1 pl-5 border-l-2 border-blush-100 space-y-5">
+                    <div class="relative">
+                      <span class="absolute -left-[27px] top-1.5 w-2.5 h-2.5 rounded-full bg-blush-500 ring-4 ring-white"></span>
+                      <h4 data-i18n="expMc1Title" class="font-semibold text-sm text-ink">Data Analyst Paruh Waktu</h4>
+                      <p data-i18n="expMc1Period" class="text-xs text-muted mb-2">Desember 2026 – Sekarang</p>
+                      <ul class="space-y-1.5 text-xs sm:text-sm text-ink/85 list-disc pl-4 leading-relaxed">
+                        <li data-i18n="expMc1B1">Merancang instrumen kuesioner survei terstruktur untuk memetakan preferensi calon mahasiswa, efektivitas promosi, dan pengalaman pendaftar.</li>
+                        <li data-i18n="expMc1B2">Melakukan data cleaning, validasi, dan standardisasi data mentah survei maupun pendaftar guna memastikan akurasi analisis.</li>
+                        <li data-i18n="expMc1B3">Melaksanakan competitor benchmarking perguruan tinggi pesaing untuk menyusun rekomendasi pemasaran berbasis data.</li>
+                      </ul>
+                    </div>
+
+                    <div class="relative">
+                      <span class="absolute -left-[27px] top-1.5 w-2.5 h-2.5 rounded-full bg-butter-300 ring-4 ring-white"></span>
+                      <h4 data-i18n="expMc2Title" class="font-semibold text-sm text-ink">Operasional Acara &amp; Media Sosial Paruh Waktu</h4>
+                      <p data-i18n="expMc2Period" class="text-xs text-muted mb-2">Desember 2024 – Desember 2026</p>
+                      <ul class="space-y-1.5 text-xs sm:text-sm text-ink/85 list-disc pl-4 leading-relaxed">
+                        <li data-i18n="expMc2B1">Mengelola operasional acara end-to-end dengan 100% keselarasan eksekusi terhadap rundown acara.</li>
+                        <li data-i18n="expMc2B2">Menangani customer relationship management (CRM) media sosial secara responsif dan profesional sesuai SOP.</li>
+                        <li data-i18n="expMc2B3">Berkolaborasi dengan tim operasional internal untuk menyelesaikan pertanyaan teknis dan menjaga kualitas engagement.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role: Asisten Dosen AI -->
+            <div class="pt-6 flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-butter-100 border border-butter-200 flex items-center justify-center font-display font-bold text-xs text-butter-700 shrink-0 select-none">
+                FIF
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 data-i18n="expTaTitle" class="font-display font-semibold text-base text-ink">Asisten Dosen – Kecerdasan Buatan (AI)</h3>
+                <p data-i18n="expTaOrg" class="text-xs sm:text-sm text-ink/80 font-medium">Fakultas Informatika, Telkom University</p>
+                <p data-i18n="expTaPeriod" class="text-xs text-muted mb-2.5">Oktober 2026 – Sekarang • Bandung, Indonesia</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-ink/85 list-disc pl-4 leading-relaxed">
+                  <li data-i18n="expTaB1">Mengevaluasi UTS dan tugas 30+ mahasiswa pada topik DFS, Hill Climbing, A* Search, Genetic Algorithms, GSP, dan Constraint Programming berbasis rubrik terstruktur.</li>
+                  <li data-i18n="expTaB2">Membimbing 30+ mahasiswa dalam pengerjaan Tugas Besar dan pemahaman konsep AI melalui konsultasi teknis dan sesi Q&amp;A.</li>
+                  <li data-i18n="expTaB3">Mengawasi jalannya ujian untuk menegakkan integritas akademik dan kelancaran pelaksanaan tes.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Role: JTC -->
+            <div class="pt-6 flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-blush-100 border border-blush-200 flex items-center justify-center font-display font-bold text-xs text-blush-700 shrink-0 select-none">
+                JTC
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 data-i18n="expJtcTitle" class="font-display font-semibold text-base text-ink">Analisis Data &amp; Digital Marketing (Magang)</h3>
+                <p class="text-xs sm:text-sm text-ink/80 font-medium">Jakarta Tuition Centre (JTC)</p>
+                <p data-i18n="expJtcPeriod" class="text-xs text-muted mb-2.5">Agustus 2026 – September 2026 • Jakarta, Indonesia</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-ink/85 list-disc pl-4 leading-relaxed">
+                  <li data-i18n="expJtcB1">Merancang dan mengimplementasikan dashboard analitik interaktif berbasis SQL untuk pemantauan manajemen database tutor secara real-time.</li>
+                  <li data-i18n="expJtcB2">Melakukan evaluasi performa dan UX berbasis data untuk pengembangan website perusahaan serta rekomendasi optimasi fungsional.</li>
+                  <li data-i18n="expJtcB3">Memproduksi konten promosi berbasis tren pertanyaan pelanggan guna meningkatkan jangkauan kampanye dan rekrutmen tutor.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Role: AI Laboratory -->
+            <div class="pt-6 flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-butter-100 to-blush-100 border border-hairline flex items-center justify-center font-display font-bold text-xs text-ink shrink-0 select-none">
+                AI
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 data-i18n="expAiTitle" class="font-display font-semibold text-base text-ink">Anggota Riset Data Science &amp; AI (Berbasis Proyek)</h3>
+                <p class="text-xs sm:text-sm text-ink/80 font-medium">AI Laboratory Telkom University</p>
+                <p data-i18n="expAiPeriod" class="text-xs text-muted mb-2.5">Oktober 2025 – Maret 2026 • Bandung, Indonesia</p>
+                <ul class="space-y-1.5 text-xs sm:text-sm text-ink/85 list-disc pl-4 leading-relaxed">
+                  <li data-i18n="expAiB1">Mengembangkan model simulasi prediktif dan alur kerja machine learning menggunakan Python dengan fokus pada efisiensi dan akurasi evaluasi.</li>
+                  <li data-i18n="expAiB2">Menjalankan riset kolaboratif mingguan dan eksperimen algoritma deep learning serta machine learning untuk solusi berbasis data yang scalable.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PROYEK PILIHAN -->
+        <section id="proyek" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2">
+                <span class="w-2 h-6 rounded-full bg-gradient-to-b from-butter-300 to-blush-300"></span>
+                <span data-i18n="projTitle">Proyek Pilihan</span>
+              </h2>
+              <p data-i18n="projSub" class="text-xs text-muted mt-0.5">Klik kartu untuk melihat ringkasan lengkap proyek</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <button
+              type="button"
+              onclick="openProjectModal('jtc')"
+              class="w-full text-left group p-4 sm:p-5 rounded-2xl border border-hairline bg-cream hover:bg-blush-50/50 hover:border-blush-200 transition-all"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="font-display font-semibold text-sm sm:text-base text-ink group-hover:text-blush-700 transition-colors">
+                    Tutor Analytics &amp; Evaluation Dashboard
+                  </h3>
+                  <p data-i18n="proj1Meta" class="text-xs text-muted">Jakarta Tuition Centre (JTC) • Agustus – September 2026</p>
+                </div>
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-[11px] font-semibold shrink-0">
+                  <span data-i18n="detailLabel">Detail</span> <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </span>
+              </div>
+              <p data-i18n="proj1Desc" class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+                Dashboard analitik SQL interaktif dan sistem pelacakan jadwal live untuk menyederhanakan pencatatan sesi real-time, koordinasi administratif, serta evaluasi UX website.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">SQL</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Looker Studio</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Google Sheets</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">UX Evaluation</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onclick="openProjectModal('bugout')"
+              class="w-full text-left group p-4 sm:p-5 rounded-2xl border border-hairline bg-cream hover:bg-butter-50/70 hover:border-butter-200 transition-all"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="font-display font-semibold text-sm sm:text-base text-ink group-hover:text-butter-700 transition-colors">
+                    BUG OUT: Educational Gamified Board Game
+                  </h3>
+                  <p data-i18n="proj2Meta" class="text-xs text-muted">P2MW Telkom University • Mei 2026</p>
+                </div>
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-[11px] font-semibold shrink-0">
+                  <span data-i18n="detailLabel">Detail</span> <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </span>
+              </div>
+              <p data-i18n="proj2Desc" class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+                Menyusun model keuangan komprehensif (COGS/HPP, cash flow forecasting, dan P&amp;L) serta strategi go-to-market untuk board game edukasi yang lolos seleksi P2MW tingkat universitas.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Financial Modeling</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">COGS &amp; P&amp;L</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Go-to-Market</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onclick="openProjectModal('edumetrix')"
+              class="w-full text-left group p-4 sm:p-5 rounded-2xl border border-hairline bg-cream hover:bg-blush-50/50 hover:border-blush-200 transition-all"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="font-display font-semibold text-sm sm:text-base text-ink group-hover:text-blush-700 transition-colors">
+                    AI-powered EduMetrix: Student Performance Analysis System
+                  </h3>
+                  <p data-i18n="proj3Meta" class="text-xs text-muted">Telkom University AI Laboratory • Februari 2026</p>
+                </div>
+                <span class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-[11px] font-semibold shrink-0">
+                  <span data-i18n="detailLabel">Detail</span> <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </span>
+              </div>
+              <p data-i18n="proj3Desc" class="text-xs sm:text-sm text-ink/80 leading-relaxed">
+                Aplikasi web interaktif berbasis Streamlit &amp; OpenAI API dengan model Linear Regression (10+ variabel) untuk identifikasi dini dan panduan akademik personal bagi 30+ profil siswa.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Python</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Linear Regression</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">Streamlit</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-hairline text-[11px] font-medium text-muted">OpenAI API</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. PENDIDIKAN -->
+        <section id="pendidikan" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2 mb-4">
+            <span class="w-2 h-6 rounded-full bg-gradient-to-b from-blush-300 to-butter-300"></span>
+            <span data-i18n="eduTitle">Pendidikan</span>
+          </h2>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blush-100 to-butter-100 border border-blush-200 flex items-center justify-center font-display font-bold text-sm text-blush-700 shrink-0 select-none">
+              TU
+            </div>
+            <div>
+              <h3 class="font-display font-semibold text-base text-ink">Telkom University</h3>
+              <p data-i18n="eduDegree" class="text-sm text-ink/85">Sarjana Sains Data (S1 Data Science)</p>
+              <p class="text-xs text-muted mt-0.5">2024 – 2028 • Bandung, Indonesia</p>
+              <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-semibold">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span data-i18n="eduGpa">IPK Kumulatif: 3.54 / 4.00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PENGALAMAN KEPEMIMPINAN & ORGANISASI -->
+        <section id="organisasi" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2 mb-5">
+            <span class="w-2 h-6 rounded-full bg-gradient-to-b from-butter-300 to-blush-300"></span>
+            <span data-i18n="orgTitle">Kepemimpinan &amp; Organisasi</span>
+          </h2>
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl border border-hairline bg-blush-50/40">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-sm text-ink">PRODIGI Laboratory (Digital Talent Centre)</h3>
+                <span data-i18n="org1Period" class="text-xs text-muted">April 2026 – Sekarang</span>
+              </div>
+              <p data-i18n="org1Role" class="text-xs font-medium text-blush-700 mt-0.5">Staf Hubungan Eksternal &amp; Kemitraan • Bandung</p>
+              <p data-i18n="org1Desc" class="text-xs sm:text-sm text-ink/80 mt-2 leading-relaxed">
+                Membangun kemitraan strategis dan mengelola proses proposal end-to-end bersama pemangku kepentingan eksternal serta mitra industri untuk kompetisi tingkat nasional.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-hairline bg-butter-50/50">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-sm text-ink">Himpunan Mahasiswa Data Science (HIMADS)</h3>
+                <span data-i18n="org2Period" class="text-xs text-muted">Juni 2025 – Maret 2026</span>
+              </div>
+              <p data-i18n="org2Role" class="text-xs font-medium text-butter-700 mt-0.5">Staf Departemen PSDM &amp; Ketua Pelaksana Workshop • Bandung</p>
+              <p data-i18n-html="org2Desc" class="text-xs sm:text-sm text-ink/80 mt-2 leading-relaxed">
+                Merancang program pengembangan kompetensi bagi 100+ mahasiswa Data Science serta memimpin workshop <em>Data Science x NoLimit Indonesia</em> yang meningkatkan literasi data peserta sebesar 30%.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-hairline bg-cream">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-sm text-ink">BERDIKTA – HIMADS Telkom University</h3>
+                <span data-i18n="org3Period" class="text-xs text-muted">November 2026</span>
+              </div>
+              <p data-i18n="org3Role" class="text-xs font-medium text-blush-700 mt-0.5">Anggota Divisi Acara • Pengabdian Masyarakat</p>
+              <p data-i18n="org3Desc" class="text-xs sm:text-sm text-ink/80 mt-2 leading-relaxed">
+                Merancang dan melaksanakan program literasi digital serta pemanfaatan data bagi siswa SMA dalam kegiatan pengabdian masyarakat.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-hairline bg-cream">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-sm text-ink">PKKMB Telkom University 2025</h3>
+                <span data-i18n="org4Period" class="text-xs text-muted">Mei 2025 – September 2026</span>
+              </div>
+              <p data-i18n="org4Role" class="text-xs font-medium text-butter-700 mt-0.5">Tim Agenda &amp; Perencanaan • Bandung</p>
+              <p data-i18n="org4Desc" class="text-xs sm:text-sm text-ink/80 mt-2 leading-relaxed">
+                Menyusun roadmap operasional, rundown teknis, dan simulasi timeline 20+ rangkaian orientasi bagi 8.000+ mahasiswa baru dan 700 panitia bersama Direktorat Kemahasiswaan.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-hairline bg-cream">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-sm text-ink">UKM LDK Al-Fath Telkom University</h3>
+                <span data-i18n="dateMay2025" class="text-xs text-muted">Mei 2025</span>
+              </div>
+              <p data-i18n="org5Role" class="text-xs font-medium text-muted mt-0.5">Relawan Pengajar Mengaji • Bandung</p>
+              <p data-i18n="org5Desc" class="text-xs sm:text-sm text-ink/80 mt-2 leading-relaxed">
+                Memfasilitasi kegiatan belajar mengajar Al-Qur'an dan pendidikan keagamaan untuk membina pemahaman spiritual serta karakter peserta didik.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. PENGHARGAAN & SERTIFIKASI -->
+        <section id="pencapaian" class="scroll-mt-20 bg-white rounded-3xl border border-hairline shadow-card p-5 sm:p-7 reveal">
+          <h2 class="font-display font-semibold text-lg sm:text-xl text-ink flex items-center gap-2 mb-5">
+            <span class="w-2 h-6 rounded-full bg-gradient-to-b from-blush-300 to-butter-300"></span>
+            <span data-i18n="achTitle">Penghargaan &amp; Sertifikasi</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
+                <i data-lucide="trophy" class="w-3.5 h-3.5 text-butter-500"></i>
+                <span data-i18n="awardsHeading">Penghargaan</span>
+              </h3>
+              <ul class="space-y-3">
+                <li class="p-3.5 rounded-2xl bg-butter-50 border border-butter-200/80">
+                  <p data-i18n="award1Title" class="text-sm font-semibold text-ink">Juara 1 Kategori Entrepreneur – ADIKARA</p>
+                  <p data-i18n="award1Sub" class="text-xs text-muted mt-0.5">Fakultas Informatika, Telkom University • Januari 2026</p>
+                </li>
+                <li class="p-3.5 rounded-2xl bg-butter-50 border border-butter-200/80">
+                  <p data-i18n="award2Title" class="text-sm font-semibold text-ink">Finalis Kategori Data Mining – ADIKARA</p>
+                  <p data-i18n="award2Sub" class="text-xs text-muted mt-0.5">Fakultas Informatika, Telkom University • Januari 2026</p>
+                </li>
+                <li class="p-3.5 rounded-2xl bg-butter-50 border border-butter-200/80">
+                  <p data-i18n="award3Title" class="text-sm font-semibold text-ink">Lolos Seleksi Internal – P2MW</p>
+                  <p data-i18n="award3Sub" class="text-xs text-muted mt-0.5">Fakultas Informatika, Telkom University • Mei 2026</p>
+                </li>
+                <li class="p-3.5 rounded-2xl bg-blush-50 border border-blush-100">
+                  <p class="text-sm font-semibold text-ink">Best Staff – Marketing Telkom University</p>
+                  <p class="text-xs text-muted mt-0.5">SMB Telkom University • 2025</p>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-muted mb-3 flex items-center gap-1.5">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-blush-500"></i>
+                <span data-i18n="certsHeading">Sertifikasi</span>
+              </h3>
+              <ul class="space-y-3">
+                <li class="p-3.5 rounded-2xl bg-blush-50 border border-blush-100">
+                  <p class="text-sm font-semibold text-ink">Action AI Startup University: AI Essentials</p>
+                  <p data-i18n="cert1Sub" class="text-xs text-muted mt-0.5">Kolleges • Mei 2026</p>
+                </li>
+                <li class="p-3.5 rounded-2xl bg-blush-50 border border-blush-100">
+                  <p class="text-sm font-semibold text-ink">Data Classification and Summarization Using IBM Granite</p>
+                  <p data-i18n="cert2Sub" class="text-xs text-muted mt-0.5">IBM • Juni 2025</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ KOLOM KANAN / STICKY SIDEBAR (4 COLS) ============ -->
+      <aside id="kontak-sidebar" class="lg:col-span-4 space-y-6 lg:sticky lg:top-24 scroll-mt-20">
+
+        <!-- Sidebar 1: Kontak & Profil Publik -->
+        <div class="bg-white rounded-3xl border border-hairline shadow-card p-5 reveal">
+          <h2 class="font-display font-semibold text-base text-ink mb-3 flex items-center gap-2">
+            <i data-lucide="contact" class="w-4 h-4 text-blush-500"></i>
+            <span data-i18n="sideContactTitle">Profil &amp; Kontak</span>
+          </h2>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-hairline">
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">LinkedIn</p>
+                <a
+                  href="https://www.linkedin.com/in/khilfa-fasya-najla"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-blush-700 hover:underline truncate block"
+                >
+                  linkedin.com/in/khilfa-fasya-najla
+                </a>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('https://www.linkedin.com/in/khilfa-fasya-najla', 'toastLinkedin')"
+                class="p-1.5 rounded-lg hover:bg-blush-100 text-muted hover:text-blush-700 transition-colors shrink-0 no-print"
+                aria-label="Salin tautan LinkedIn"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-hairline">
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Email</p>
+                <a href="mailto:khilfafasyanajla@gmail.com" class="text-xs font-medium text-ink hover:text-blush-700 truncate block">
+                  khilfafasyanajla@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('khilfafasyanajla@gmail.com', 'toastEmail')"
+                class="p-1.5 rounded-lg hover:bg-blush-100 text-muted hover:text-blush-700 transition-colors shrink-0 no-print"
+                aria-label="Salin alamat email"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-hairline">
+              <div class="min-w-0">
+                <p data-i18n="labelPhone" class="text-[10px] uppercase tracking-wider text-muted font-semibold">Telepon / WhatsApp</p>
+                <a href="https://wa.me/6282249278506" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-ink hover:text-butter-700 block">
+                  +62 822 4927 8506
+                </a>
+              </div>
+              <a
+                href="https://wa.me/6282249278506"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-1.5 rounded-lg hover:bg-butter-100 text-muted hover:text-butter-700 transition-colors shrink-0 no-print"
+                aria-label="Chat WhatsApp"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream border border-hairline">
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Instagram</p>
+                <a href="https://instagram.com/khilfasya" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-ink hover:text-blush-700 block">
+                  @khilfasya
+                </a>
+              </div>
+              <i data-lucide="instagram" class="w-3.5 h-3.5 text-muted mr-1.5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar 2: Dampak Singkat -->
+        <div class="bg-white rounded-3xl border border-hairline shadow-card p-5 reveal">
+          <h2 class="font-display font-semibold text-base text-ink mb-3 flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-butter-500"></i>
+            <span data-i18n="sideImpactTitle">Dampak Singkat</span>
+          </h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-blush-50 border border-blush-100 p-3 text-center">
+              <p class="font-display font-bold text-xl text-blush-700">10+</p>
+              <p data-i18n="stat1" class="text-[11px] text-muted leading-tight mt-0.5">Proyek Digital &amp; Marketing</p>
+            </div>
+            <div class="rounded-2xl bg-butter-50 border border-butter-200 p-3 text-center">
+              <p class="font-display font-bold text-xl text-butter-700">30+</p>
+              <p data-i18n="stat2" class="text-[11px] text-muted leading-tight mt-0.5">Mahasiswa AI Dibimbing</p>
+            </div>
+            <div class="rounded-2xl bg-butter-50 border border-butter-200 p-3 text-center">
+              <p class="font-display font-bold text-xl text-butter-700">+30%</p>
+              <p data-i18n="stat3" class="text-[11px] text-muted leading-tight mt-0.5">Literasi Data Workshop</p>
+            </div>
+            <div class="rounded-2xl bg-blush-50 border border-blush-100 p-3 text-center">
+              <p class="font-display font-bold text-xl text-blush-700">8K+</p>
+              <p data-i18n="stat4" class="text-[11px] text-muted leading-tight mt-0.5">Maba PKKMB 2025</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar 3: Keahlian -->
+        <div class="bg-white rounded-3xl border border-hairline shadow-card p-5 reveal">
+          <h2 class="font-display font-semibold text-base text-ink mb-3 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-blush-500"></i>
+            <span data-i18n="sideSkillsTitle">Keahlian</span>
+          </h2>
+
+          <div class="flex flex-wrap gap-1.5 mb-3.5" role="tablist" aria-label="Kategori keahlian">
+            <button type="button" role="tab" aria-selected="true" data-skill-tab="all" data-i18n="filterAll" class="skill-tab px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blush-700 text-white transition-colors">Semua</button>
+            <button type="button" role="tab" aria-selected="false" data-skill-tab="tech" class="skill-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-blush-50 text-muted hover:bg-blush-100 transition-colors">Tech &amp; Data</button>
+            <button type="button" role="tab" aria-selected="false" data-skill-tab="tools" class="skill-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-blush-50 text-muted hover:bg-blush-100 transition-colors">BI &amp; Tools</button>
+            <button type="button" role="tab" aria-selected="false" data-skill-tab="soft" class="skill-tab px-2.5 py-1 rounded-full text-[11px] font-medium bg-blush-50 text-muted hover:bg-blush-100 transition-colors">Soft Skills</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" id="skillList">
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">Python</span>
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">SQL</span>
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">Go</span>
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">C++</span>
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">Xinu OS</span>
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">Predictive Modeling</span>
+            <span data-skill-group="tech" class="skill-pill px-2.5 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-medium">Statistical Analysis</span>
+
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Tableau</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Looker Studio</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Google Sheets</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Excel &amp; Word</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">VS Code</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Google Colab</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Canva</span>
+            <span data-skill-group="tools" class="skill-pill px-2.5 py-1 rounded-full bg-butter-100 text-butter-700 text-xs font-medium">Digital Marketing</span>
+
+            <span data-skill-group="soft" data-i18n="soft1" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Pemecahan Masalah</span>
+            <span data-skill-group="soft" data-i18n="soft2" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Berpikir Kritis</span>
+            <span data-skill-group="soft" data-i18n="soft3" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Berpikir Analitis</span>
+            <span data-skill-group="soft" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Public Speaking</span>
+            <span data-skill-group="soft" data-i18n="soft4" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Komunikasi Strategis</span>
+            <span data-skill-group="soft" data-i18n="soft5" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Kerja Sama Tim</span>
+            <span data-skill-group="soft" data-i18n="soft6" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Kepemimpinan Tim</span>
+            <span data-skill-group="soft" data-i18n="soft7" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Manajemen Proyek &amp; Acara</span>
+            <span data-skill-group="soft" data-i18n="soft8" class="skill-pill px-2.5 py-1 rounded-full bg-cream border border-hairline text-ink/85 text-xs font-medium">Komunikasi Pemasaran</span>
+          </div>
+        </div>
+
+        <!-- Sidebar 4: Mini Collaboration CTA -->
+        <div class="rounded-3xl border border-blush-200/70 bg-gradient-to-br from-blush-100 via-blush-50 to-butter-100 p-5 shadow-card reveal no-print">
+          <p data-i18n="ctaTitle" class="font-display font-semibold text-base text-ink">Tertarik Berkolaborasi?</p>
+          <p data-i18n="ctaDesc" class="text-xs text-ink/75 mt-1 leading-relaxed">
+            Terbuka untuk peluang magang Data Analyst, Business Intelligence, proyek analitik, maupun kolaborasi kreatif &amp; kemitraan.
+          </p>
+          <a
+            id="ctaEmailLink"
+            href="mailto:khilfafasyanajla@gmail.com?subject=Halo%20Khilfa%20%E2%80%94%20Kolaborasi%20%2F%20Peluang"
+            class="mt-4 inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white text-blush-700 text-xs font-semibold border border-blush-200 hover:bg-blush-700 hover:text-white transition-colors shadow-sm"
+          >
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span data-i18n="ctaBtn">Kirim Email Sekarang</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-4 border-t border-hairline text-center">
+    <p class="text-xs text-muted">
+      © <span id="currentYear"></span> <strong class="text-ink font-medium">Khilfa Fasya Najla</strong> • Bandung, Indonesia
+    </p>
+  </footer>
+
+  <!-- ===================== PROJECT DETAIL MODAL ===================== -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="w-full max-w-lg rounded-3xl bg-white border border-hairline shadow-soft overflow-hidden">
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-blush-100 to-butter-100 flex items-start justify-between gap-4">
+        <div>
+          <span id="modalOrg" class="inline-block px-2.5 py-0.5 rounded-full bg-white/85 text-[11px] font-semibold text-blush-700 mb-2"></span>
+          <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl text-ink leading-snug"></h3>
+          <p id="modalPeriod" class="text-xs text-muted mt-1"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          aria-label="Tutup detail proyek"
+          class="p-2 rounded-full bg-white/80 hover:bg-white text-ink transition-colors shrink-0"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+        <p id="modalSummary" class="text-sm text-ink/85 leading-relaxed"></p>
+        <div>
+          <p data-i18n="modalContribLabel" class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">Kontribusi &amp; Hasil Utama</p>
+          <ul id="modalPoints" class="space-y-2 text-sm text-ink/85 list-disc pl-5 leading-relaxed"></ul>
+        </div>
+        <div>
+          <p data-i18n="modalToolsLabel" class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">Tools &amp; Pendekatan</p>
+          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
+  >
+    <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink text-white text-xs font-medium shadow-lg">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-butter-300"></i>
+      <span id="toastText">Disalin ke clipboard</span>
+    </div>
+  </div>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    const TRANSLATIONS = {
+      id: {
+        pageTitle: 'Khilfa Fasya Najla — Portofolio & Profil',
+        navAbout: 'Tentang',
+        navActivity: 'Aktivitas',
+        navExp: 'Pengalaman',
+        navProjects: 'Proyek',
+        navEdu: 'Pendidikan',
+        navOrg: 'Organisasi',
+        navAwards: 'Pencapaian',
+        navContact: 'Hubungi',
+        mobActivity: 'Aktivitas & Sorotan',
+        mobOrg: 'Kepemimpinan & Organisasi',
+        mobAwards: 'Penghargaan & Sertifikasi',
+        mobContactSkills: 'Kontak & Keahlian',
+
+        heroBadge: 'Terbuka untuk Peluang Data & BI',
+        heroPill1: 'Telkom University • S1 Sains Data',
+        heroPill2: 'Asisten Dosen AI & Marketing Crew',
+        heroGpa: 'IPK 3.54/4.00',
+        heroHeadline: 'Mahasiswa Data Science di Telkom University • Data Analytics, Business Intelligence & AI • Ex-Intern Jakarta Tuition Centre (JTC) • Mengubah data kompleks menjadi dampak bisnis yang terukur',
+        btnLinkedIn: 'Terhubung di LinkedIn',
+        btnMessage: 'Kirim Pesan',
+        btnPdf: 'Simpan PDF',
+
+        aboutTitle: 'Tentang',
+        aboutText: 'Mahasiswa Data Science S1 di Telkom University (IPK: <strong>3.54/4.00</strong>) yang berorientasi pada nilai, mengintegrasikan analitik teknis, strategi bisnis, dan eksekusi pertumbuhan digital. Memiliki rekam jejak dalam inovasi bisnis melalui inisiatif tingkat nasional serta telah menjalankan <strong>lebih dari 10 proyek komunikasi pemasaran dan digital marketing</strong>. Berpengalaman menghadirkan dashboard analitik dan sistem prediktif menggunakan Python, Go, C++, SQL, dan berbagai framework Machine Learning, serta berdedikasi mengubah data kompleks menjadi keputusan bisnis yang terukur.',
+        focus1Label: 'Fokus 01',
+        focus2Label: 'Fokus 02',
+        focus3Label: 'Fokus 03',
+        focus4Label: 'Fokus 04',
+
+        actTitle: 'Aktivitas & Sorotan',
+        actSub: 'Cuplikan proyek, kompetisi, dan peran komunitas terbaru',
+        filterAll: 'Semua',
+        filterProject: 'Proyek',
+        filterComp: 'Kompetisi',
+        filterEvent: 'Event',
+        act1Badge: 'Juara 1 • ADIKARA',
+        act1Title: 'BUG OUT! & Finalis Data Mining',
+        act1Desc: 'Meraih Juara 1 Kategori Entrepreneur dan Finalis Kategori Data Mining di ADIKARA Fakultas Informatika Telkom University.',
+        dateJan2026: 'Januari 2026',
+        catComp: 'Kompetisi',
+        act2Badge: 'Proyek Magang',
+        act2Desc: 'Dashboard interaktif berbasis SQL & pelacakan jadwal live untuk manajemen tutor real-time serta evaluasi UX website.',
+        dateAugSepShort: 'Agu – Sep 2026',
+        viewDetail: 'Lihat detail →',
+        act3Desc: 'Model prediktif Linear Regression (10+ variabel) dalam aplikasi web Streamlit + OpenAI API untuk 30+ profil siswa.',
+        dateFeb2026: 'Februari 2026',
+        act4Badge: 'Ketua Pelaksana',
+        act4Desc: 'Memimpin eksekusi workshop teknis HIMADS yang berhasil meningkatkan literasi data peserta sebesar 30%.',
+        catEvent: 'Event',
+        act5Desc: 'Lolos seleksi internal P2MW dengan pemodelan keuangan COGS/HPP, arus kas, P&L, serta strategi go-to-market.',
+        dateMay2026: 'Mei 2026',
+        dateMay2025: 'Mei 2025',
+        act6Badge: 'Komunitas & Orientasi',
+        act6Desc: 'Merancang rundown 20+ acara orientasi untuk 8.000+ mahasiswa baru serta edukasi literasi data bagi siswa SMA.',
+
+        expTitle: 'Pengalaman Profesional',
+        expMcMeta: 'Paruh Waktu • Bandung, Indonesia',
+        expMc1Title: 'Data Analyst Paruh Waktu',
+        expMc1Period: 'Desember 2026 – Sekarang',
+        expMc1B1: 'Merancang instrumen kuesioner survei terstruktur untuk memetakan preferensi calon mahasiswa, efektivitas promosi, dan pengalaman pendaftar.',
+        expMc1B2: 'Melakukan data cleaning, validasi, dan standardisasi data mentah survei maupun pendaftar guna memastikan akurasi analisis.',
+        expMc1B3: 'Melaksanakan competitor benchmarking perguruan tinggi pesaing untuk menyusun rekomendasi pemasaran berbasis data.',
+        expMc2Title: 'Operasional Acara & Media Sosial Paruh Waktu',
+        expMc2Period: 'Desember 2024 – Desember 2026',
+        expMc2B1: 'Mengelola operasional acara end-to-end dengan 100% keselarasan eksekusi terhadap rundown acara.',
+        expMc2B2: 'Menangani customer relationship management (CRM) media sosial secara responsif dan profesional sesuai SOP.',
+        expMc2B3: 'Berkolaborasi dengan tim operasional internal untuk menyelesaikan pertanyaan teknis dan menjaga kualitas engagement.',
+
+        expTaTitle: 'Asisten Dosen – Kecerdasan Buatan (AI)',
+        expTaOrg: 'Fakultas Informatika, Telkom University',
+        expTaPeriod: 'Oktober 2026 – Sekarang • Bandung, Indonesia',
+        expTaB1: 'Mengevaluasi UTS dan tugas 30+ mahasiswa pada topik DFS, Hill Climbing, A* Search, Genetic Algorithms, GSP, dan Constraint Programming berbasis rubrik terstruktur.',
+        expTaB2: 'Membimbing 30+ mahasiswa dalam pengerjaan Tugas Besar dan pemahaman konsep AI melalui konsultasi teknis dan sesi Q&A.',
+        expTaB3: 'Mengawasi jalannya ujian untuk menegakkan integritas akademik dan kelancaran pelaksanaan tes.',
+
+        expJtcTitle: 'Analisis Data & Digital Marketing (Magang)',
+        expJtcPeriod: 'Agustus 2026 – September 2026 • Jakarta, Indonesia',
+        expJtcB1: 'Merancang dan mengimplementasikan dashboard analitik interaktif berbasis SQL untuk pemantauan manajemen database tutor secara real-time.',
+        expJtcB2: 'Melakukan evaluasi performa dan UX berbasis data untuk pengembangan website perusahaan serta rekomendasi optimasi fungsional.',
+        expJtcB3: 'Memproduksi konten promosi berbasis tren pertanyaan pelanggan guna meningkatkan jangkauan kampanye dan rekrutmen tutor.',
+
+        expAiTitle: 'Anggota Riset Data Science & AI (Berbasis Proyek)',
+        expAiPeriod: 'Oktober 2025 – Maret 2026 • Bandung, Indonesia',
+        expAiB1: 'Mengembangkan model simulasi prediktif dan alur kerja machine learning menggunakan Python dengan fokus pada efisiensi dan akurasi evaluasi.',
+        expAiB2: 'Menjalankan riset kolaboratif mingguan dan eksperimen algoritma deep learning serta machine learning untuk solusi berbasis data yang scalable.',
+
+        projTitle: 'Proyek Pilihan',
+        projSub: 'Klik kartu untuk melihat ringkasan lengkap proyek',
+        detailLabel: 'Detail',
+        proj1Meta: 'Jakarta Tuition Centre (JTC) • Agustus – September 2026',
+        proj1Desc: 'Dashboard analitik SQL interaktif dan sistem pelacakan jadwal live untuk menyederhanakan pencatatan sesi real-time, koordinasi administratif, serta evaluasi UX website.',
+        proj2Meta: 'P2MW Telkom University • Mei 2026',
+        proj2Desc: 'Menyusun model keuangan komprehensif (COGS/HPP, cash flow forecasting, dan P&L) serta strategi go-to-market untuk board game edukasi yang lolos seleksi P2MW tingkat universitas.',
+        proj3Meta: 'Telkom University AI Laboratory • Februari 2026',
+        proj3Desc: 'Aplikasi web interaktif berbasis Streamlit & OpenAI API dengan model Linear Regression (10+ variabel) untuk identifikasi dini dan panduan akademik personal bagi 30+ profil siswa.',
+
+        eduTitle: 'Pendidikan',
+        eduDegree: 'Sarjana Sains Data (S1 Data Science)',
+        eduGpa: 'IPK Kumulatif: 3.54 / 4.00',
+
+        orgTitle: 'Kepemimpinan & Organisasi',
+        org1Period: 'April 2026 – Sekarang',
+        org1Role: 'Staf Hubungan Eksternal & Kemitraan • Bandung',
+        org1Desc: 'Membangun kemitraan strategis dan mengelola proses proposal end-to-end bersama pemangku kepentingan eksternal serta mitra industri untuk kompetisi tingkat nasional.',
+        org2Period: 'Juni 2025 – Maret 2026',
+        org2Role: 'Staf Departemen PSDM & Ketua Pelaksana Workshop • Bandung',
+        org2Desc: 'Merancang program pengembangan kompetensi bagi 100+ mahasiswa Data Science serta memimpin workshop <em>Data Science x NoLimit Indonesia</em> yang meningkatkan literasi data peserta sebesar 30%.',
+        org3Period: 'November 2026',
+        org3Role: 'Anggota Divisi Acara • Pengabdian Masyarakat',
+        org3Desc: 'Merancang dan melaksanakan program literasi digital serta pemanfaatan data bagi siswa SMA dalam kegiatan pengabdian masyarakat.',
+        org4Period: 'Mei 2025 – September 2026',
+        org4Role: 'Tim Agenda & Perencanaan • Bandung',
+        org4Desc: 'Menyusun roadmap operasional, rundown teknis, dan simulasi timeline 20+ rangkaian orientasi bagi 8.000+ mahasiswa baru dan 700 panitia bersama Direktorat Kemahasiswaan.',
+        org5Role: 'Relawan Pengajar Mengaji • Bandung',
+        org5Desc: "Memfasilitasi kegiatan belajar mengajar Al-Qur'an dan pendidikan keagamaan untuk membina pemahaman spiritual serta karakter peserta didik.",
+
+        achTitle: 'Penghargaan & Sertifikasi',
+        awardsHeading: 'Penghargaan',
+        certsHeading: 'Sertifikasi',
+        award1Title: 'Juara 1 Kategori Entrepreneur – ADIKARA',
+        award1Sub: 'Fakultas Informatika, Telkom University • Januari 2026',
+        award2Title: 'Finalis Kategori Data Mining – ADIKARA',
+        award2Sub: 'Fakultas Informatika, Telkom University • Januari 2026',
+        award3Title: 'Lolos Seleksi Internal – P2MW',
+        award3Sub: 'Fakultas Informatika, Telkom University • Mei 2026',
+        cert1Sub: 'Kolleges • Mei 2026',
+        cert2Sub: 'IBM • Juni 2025',
+
+        sideContactTitle: 'Profil & Kontak',
+        labelPhone: 'Telepon / WhatsApp',
+        sideImpactTitle: 'Dampak Singkat',
+        stat1: 'Proyek Digital & Marketing',
+        stat2: 'Mahasiswa AI Dibimbing',
+        stat3: 'Literasi Data Workshop',
+        stat4: 'Maba PKKMB 2025',
+        sideSkillsTitle: 'Keahlian',
+        soft1: 'Pemecahan Masalah',
+        soft2: 'Berpikir Kritis',
+        soft3: 'Berpikir Analitis',
+        soft4: 'Komunikasi Strategis',
+        soft5: 'Kerja Sama Tim',
+        soft6: 'Kepemimpinan Tim',
+        soft7: 'Manajemen Proyek & Acara',
+        soft8: 'Komunikasi Pemasaran',
+
+        ctaTitle: 'Tertarik Berkolaborasi?',
+        ctaDesc: 'Terbuka untuk peluang magang Data Analyst, Business Intelligence, proyek analitik, maupun kolaborasi kreatif & kemitraan.',
+        ctaBtn: 'Kirim Email Sekarang',
+        ctaHref: 'mailto:khilfafasyanajla@gmail.com?subject=Halo%20Khilfa%20%E2%80%94%20Kolaborasi%20%2F%20Peluang',
+
+        modalContribLabel: 'Kontribusi & Hasil Utama',
+        modalToolsLabel: 'Tools & Pendekatan',
+        toastEmail: 'Email disalin ke clipboard',
+        toastLinkedin: 'Tautan LinkedIn disalin',
+        toastFail: 'Tidak dapat menyalin otomatis',
+      },
+
+      en: {
+        pageTitle: 'Khilfa Fasya Najla — Portfolio & Profile',
+        navAbout: 'About',
+        navActivity: 'Activity',
+        navExp: 'Experience',
+        navProjects: 'Projects',
+        navEdu: 'Education',
+        navOrg: 'Leadership',
+        navAwards: 'Honors',
+        navContact: 'Contact',
+        mobActivity: 'Activity & Highlights',
+        mobOrg: 'Leadership & Organizations',
+        mobAwards: 'Honors & Certifications',
+        mobContactSkills: 'Contact & Skills',
+
+        heroBadge: 'Open to Data & BI Opportunities',
+        heroPill1: 'Telkom University • B.Sc. Data Science',
+        heroPill2: 'AI Teaching Assistant & Marketing Crew',
+        heroGpa: 'GPA 3.54/4.00',
+        heroHeadline: 'Data Science Undergraduate at Telkom University • Data Analytics, Business Intelligence & AI • Ex-Intern at Jakarta Tuition Centre (JTC) • Turning complex data into measurable business impact',
+        btnLinkedIn: 'Connect on LinkedIn',
+        btnMessage: 'Send Message',
+        btnPdf: 'Save PDF',
+
+        aboutTitle: 'About',
+        aboutText: 'Value-driven Data Science undergraduate at Telkom University (GPA: <strong>3.54/4.00</strong>) bridging technical analytics, business strategy, and digital growth execution. Proven track record in business innovation through national-level initiatives and <strong>10+ marketing communication and digital marketing projects</strong>. Experienced in delivering analytics dashboards and predictive systems using Python, Go, C++, SQL, and Machine Learning frameworks, dedicated to turning complex data into measurable business decisions.',
+        focus1Label: 'Focus 01',
+        focus2Label: 'Focus 02',
+        focus3Label: 'Focus 03',
+        focus4Label: 'Focus 04',
+
+        actTitle: 'Activity & Highlights',
+        actSub: 'Snapshots of recent projects, competitions, and community roles',
+        filterAll: 'All',
+        filterProject: 'Projects',
+        filterComp: 'Competitions',
+        filterEvent: 'Events',
+        act1Badge: '1st Place • ADIKARA',
+        act1Title: 'BUG OUT! & Data Mining Finalist',
+        act1Desc: 'Won 1st Place in the Entrepreneur Category and placed as a Data Mining Finalist at ADIKARA, School of Computing, Telkom University.',
+        dateJan2026: 'January 2026',
+        catComp: 'Competition',
+        act2Badge: 'Internship Project',
+        act2Desc: 'Interactive SQL-based dashboard & live schedule tracker for real-time tutor management and website UX evaluation.',
+        dateAugSepShort: 'Aug – Sep 2026',
+        viewDetail: 'View details →',
+        act3Desc: 'Linear Regression predictive model (10+ features) deployed in a Streamlit + OpenAI API web app for 30+ student profiles.',
+        dateFeb2026: 'February 2026',
+        act4Badge: 'Event Chair',
+        act4Desc: 'Led end-to-end execution of the HIMADS technical workshop, boosting participant data literacy by 30%.',
+        catEvent: 'Event',
+        act5Desc: 'Qualified for P2MW internal selection with comprehensive COGS, cash flow, P&L modeling, and go-to-market strategy.',
+        dateMay2026: 'May 2026',
+        dateMay2025: 'May 2025',
+        act6Badge: 'Community & Orientation',
+        act6Desc: 'Designed rundowns for 20+ orientation sessions serving 8,000+ freshmen and taught data literacy to high school students.',
+
+        expTitle: 'Professional Experience',
+        expMcMeta: 'Part-Time • Bandung, Indonesia',
+        expMc1Title: 'Part-Time Data Analyst',
+        expMc1Period: 'December 2026 – Present',
+        expMc1B1: 'Designed structured survey questionnaires to map prospective student preferences, campaign effectiveness, and applicant experience.',
+        expMc1B2: 'Performed data cleaning, validation, and standardization on raw survey and applicant datasets to remove duplicates and ensure accuracy.',
+        expMc1B3: 'Conducted competitor benchmarking against rival universities to identify market trends and formulate data-driven marketing recommendations.',
+        expMc2Title: 'Part-Time Event Operations & Social Media',
+        expMc2Period: 'December 2024 – December 2026',
+        expMc2B1: 'Managed end-to-end event operations with 100% alignment to project timelines and event rundowns.',
+        expMc2B2: 'Handled social media CRM, delivering prompt and professional responses in compliance with SOPs.',
+        expMc2B3: 'Collaborated with internal operations teams to resolve complex inquiries and maintain strong engagement quality.',
+
+        expTaTitle: 'Teaching Assistant – Artificial Intelligence (AI)',
+        expTaOrg: 'School of Computing, Telkom University',
+        expTaPeriod: 'October 2026 – Present • Bandung, Indonesia',
+        expTaB1: 'Evaluated midterms and assignments for 30+ undergraduates covering DFS, Hill Climbing, A* Search, Genetic Algorithms, GSP, and Constraint Programming using structured rubrics.',
+        expTaB2: 'Mentored 30+ students on final projects and AI fundamentals through technical consultations and Q&A sessions.',
+        expTaB3: 'Proctored course exams to uphold academic integrity and smooth test administration.',
+
+        expJtcTitle: 'Data Analytics & Digital Marketing Intern',
+        expJtcPeriod: 'August 2026 – September 2026 • Jakarta, Indonesia',
+        expJtcB1: 'Designed and deployed an interactive SQL-based analytics dashboard for real-time tutor database monitoring and administrative tracking.',
+        expJtcB2: 'Conducted data-driven performance and UX evaluations for the ongoing company website with actionable functional recommendations.',
+        expJtcB3: 'Produced promotional content driven by customer inquiry trends to optimize campaign reach and tutor recruitment efficiency.',
+
+        expAiTitle: 'Data Science & AI Research Member (Project-Based)',
+        expAiPeriod: 'October 2025 – March 2026 • Bandung, Indonesia',
+        expAiB1: 'Developed predictive simulation models and machine learning workflows in Python focusing on processing efficiency and evaluation accuracy.',
+        expAiB2: 'Conducted weekly collaborative research and experiments in deep learning and machine learning for scalable data-driven solutions.',
+
+        projTitle: 'Featured Projects',
+        projSub: 'Click any card to view the full project breakdown',
+        detailLabel: 'Details',
+        proj1Meta: 'Jakarta Tuition Centre (JTC) • August – September 2026',
+        proj1Desc: 'Interactive SQL analytics dashboard and dynamic live schedule tracker simplifying real-time session logging, coordination, and website UX evaluation.',
+        proj2Meta: 'P2MW Telkom University • May 2026',
+        proj2Desc: 'Built comprehensive financial modeling (COGS, cash flow forecasting, P&L) and go-to-market strategy for an educational gamified board game selected for P2MW.',
+        proj3Meta: 'Telkom University AI Laboratory • February 2026',
+        proj3Desc: 'Interactive Streamlit & OpenAI API web app powered by a Linear Regression model (10+ features) for early intervention and personalized guidance across 30+ student profiles.',
+
+        eduTitle: 'Education',
+        eduDegree: 'Bachelor of Data Science (B.Sc.)',
+        eduGpa: 'Cumulative GPA: 3.54 / 4.00',
+
+        orgTitle: 'Leadership & Organizations',
+        org1Period: 'April 2026 – Present',
+        org1Role: 'External Relations & Partnership Staff • Bandung',
+        org1Desc: 'Built strategic partnerships and managed end-to-end proposal processes with external stakeholders and industry partners for national competitions.',
+        org2Period: 'June 2025 – March 2026',
+        org2Role: 'HR Development (PSDM) Staff & Workshop Chair • Bandung',
+        org2Desc: 'Planned competency development programs for 100+ Data Science students and chaired the <em>Data Science x NoLimit Indonesia</em> workshop, raising data literacy by 30%.',
+        org3Period: 'November 2026',
+        org3Role: 'Event Division Member • Community Service',
+        org3Desc: 'Contributed to planning and executing a community service initiative teaching high school students data utilization and early digital literacy.',
+        org4Period: 'May 2025 – September 2026',
+        org4Role: 'Agenda & Planning Team • Bandung',
+        org4Desc: 'Designed operational roadmaps, technical rundowns, and timeline simulations across 20+ orientation sessions serving 8,000+ freshmen and 700 committee members.',
+        org5Role: "Volunteer Qur'an Teacher • Bandung",
+        org5Desc: "Facilitated Qur'an learning and religious education activities to foster students' spiritual understanding and character building.",
+
+        achTitle: 'Honors & Certifications',
+        awardsHeading: 'Honors',
+        certsHeading: 'Certifications',
+        award1Title: '1st Place, Entrepreneur Category – ADIKARA',
+        award1Sub: 'School of Computing, Telkom University • January 2026',
+        award2Title: 'Finalist, Data Mining Category – ADIKARA',
+        award2Sub: 'School of Computing, Telkom University • January 2026',
+        award3Title: 'Internal Selection Qualifier – P2MW',
+        award3Sub: 'School of Computing, Telkom University • May 2026',
+        cert1Sub: 'Kolleges • May 2026',
+        cert2Sub: 'IBM • June 2025',
+
+        sideContactTitle: 'Profile & Contact',
+        labelPhone: 'Phone / WhatsApp',
+        sideImpactTitle: 'Impact Snapshot',
+        stat1: 'Digital & Marketing Projects',
+        stat2: 'AI Students Mentored',
+        stat3: 'Workshop Data Literacy',
+        stat4: 'PKKMB 2025 Freshmen',
+        sideSkillsTitle: 'Skills',
+        soft1: 'Problem Solving',
+        soft2: 'Critical Thinking',
+        soft3: 'Analytical Thinking',
+        soft4: 'Strategic Communication',
+        soft5: 'Teamwork',
+        soft6: 'Team Leadership',
+        soft7: 'Project & Event Management',
+        soft8: 'Marketing Communication',
+
+        ctaTitle: 'Interested in Collaborating?',
+        ctaDesc: 'Open to Data Analyst internships, Business Intelligence roles, analytics projects, and creative or partnership collaborations.',
+        ctaBtn: 'Send an Email Now',
+        ctaHref: 'mailto:khilfafasyanajla@gmail.com?subject=Hi%20Khilfa%20%E2%80%94%20Collaboration%20%2F%20Opportunity',
+
+        modalContribLabel: 'Key Contributions & Impact',
+        modalToolsLabel: 'Tools & Approach',
+        toastEmail: 'Email copied to clipboard',
+        toastLinkedin: 'LinkedIn URL copied',
+        toastFail: 'Unable to copy automatically',
+      },
+    };
+
+    const PROJECTS = {
+      jtc: {
+        id: {
+          org: 'Jakarta Tuition Centre (JTC)',
+          title: 'Tutor Analytics & Evaluation Dashboard',
+          period: 'Agustus 2026 – September 2026',
+          summary: 'Solusi analitik dan pelacakan operasional untuk memodernisasi manajemen tutor serta mendukung evaluasi pengalaman pengguna (UX) website perusahaan.',
+          points: [
+            'Merancang dan mengimplementasikan dashboard analitik interaktif berbasis SQL guna menyederhanakan manajemen database tutor dan meningkatkan efisiensi pelacakan administratif.',
+            'Mengembangkan sistem pelacakan jadwal live yang dinamis untuk mencatat log sesi secara real-time dan mempermudah koordinasi timetable tutor.',
+            'Mendukung evaluasi UX website berbasis data dengan rekomendasi perbaikan fungsional yang dapat langsung ditindaklanjuti.',
+          ],
+          tags: ['SQL', 'Looker Studio', 'Google Sheets', 'Live Tracking', 'UX Evaluation'],
+        },
+        en: {
+          org: 'Jakarta Tuition Centre (JTC)',
+          title: 'Tutor Analytics & Evaluation Dashboard',
+          period: 'August 2026 – September 2026',
+          summary: 'An analytics and operational tracking solution designed to streamline tutor management and support data-driven UX evaluations for the company website.',
+          points: [
+            'Designed and deployed an interactive SQL-based analytics dashboard simplifying tutor database management and improving administrative tracking efficiency.',
+            'Built a dynamic live schedule tracker logging tutoring sessions in real time to simplify timetable coordination.',
+            'Supported website UX evaluation with actionable, data-backed recommendations for functional improvements.',
+          ],
+          tags: ['SQL', 'Looker Studio', 'Google Sheets', 'Live Tracking', 'UX Evaluation'],
+        },
+      },
+      bugout: {
+        id: {
+          org: 'P2MW – Telkom University',
+          title: 'BUG OUT: Educational Gamified Board Game',
+          period: 'Mei 2026',
+          summary: 'Perencanaan bisnis dan keuangan untuk board game edukasi bergaya gamifikasi yang lolos seleksi internal Program Pembinaan Mahasiswa Wirausaha (P2MW) tingkat universitas.',
+          points: [
+            'Menyusun model keuangan komprehensif mencakup perhitungan Cost of Goods Sold (COGS/HPP), proyeksi arus kas (cash flow forecasting), dan proyeksi Laba Rugi (P&L).',
+            'Memimpin strategi keuangan dan perencanaan go-to-market untuk mengoptimalkan alokasi anggaran operasional dan penjadwalan produksi sesuai kapasitas.',
+          ],
+          tags: ['Financial Modeling', 'COGS / HPP', 'Cash Flow', 'P&L', 'Go-to-Market'],
+        },
+        en: {
+          org: 'P2MW – Telkom University',
+          title: 'BUG OUT: Educational Gamified Board Game',
+          period: 'May 2026',
+          summary: 'Business and financial planning for a gamified educational board game selected through the university-level P2MW entrepreneurship program.',
+          points: [
+            'Built a comprehensive financial model covering Cost of Goods Sold (COGS), cash flow forecasting, and Profit & Loss (P&L) projections.',
+            'Led financial strategy and go-to-market planning, optimizing operational budget allocation and production scheduling to match sales targets and capacity.',
+          ],
+          tags: ['Financial Modeling', 'COGS', 'Cash Flow', 'P&L', 'Go-to-Market'],
+        },
+      },
+      edumetrix: {
+        id: {
+          org: 'Telkom University AI Laboratory',
+          title: 'AI-powered EduMetrix: Student Performance Analysis System',
+          period: 'Februari 2026',
+          summary: 'Sistem prediksi performa siswa berbasis machine learning yang dipadukan dengan panduan akademik personal real-time melalui aplikasi web interaktif.',
+          points: [
+            'Merancang model prediktif Linear Regression menggunakan lebih dari 10 variabel akademik dan lingkungan untuk otomatisasi prediksi dan identifikasi dini siswa berisiko.',
+            'Mengembangkan aplikasi web interaktif berbasis Streamlit yang terintegrasi dengan OpenAI API untuk menghasilkan strategi intervensi akademik personal bagi lebih dari 30 profil siswa.',
+          ],
+          tags: ['Python', 'Linear Regression', 'Streamlit', 'OpenAI API', 'Predictive Analytics'],
+        },
+        en: {
+          org: 'Telkom University AI Laboratory',
+          title: 'AI-powered EduMetrix: Student Performance Analysis System',
+          period: 'February 2026',
+          summary: 'A machine-learning student performance prediction system paired with personalized, real-time academic guidance inside an interactive web app.',
+          points: [
+            'Designed a Linear Regression predictive model using 10+ academic and environmental variables to automate performance predictions and enable early identification of at-risk students.',
+            'Built and deployed an interactive Streamlit web app integrated with the OpenAI API to deliver tailored academic intervention strategies for 30+ student profiles.',
+          ],
+          tags: ['Python', 'Linear Regression', 'Streamlit', 'OpenAI API', 'Predictive Analytics'],
+        },
+      },
+    };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function readSavedLang() {
+      try {
+        return localStorage.getItem('portfolio_lang');
+      } catch {
+        return null;
+      }
+    }
+
+    function writeSavedLang(lang) {
+      try {
+        localStorage.setItem('portfolio_lang', lang);
+      } catch {
+        // Abaikan jika browser memblokir localStorage pada mode file://
+      }
+    }
+
+    // Fallback aman untuk gambar (.jpeg -> .jpg -> tampilan cadangan pastel)
+    function setupImageFallback(imgId, candidates, onAllFail) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      let index = 0;
+
+      function tryNext() {
+        index += 1;
+        if (index < candidates.length) {
+          img.src = candidates[index];
+        } else {
+          img.classList.add('hidden');
+          if (typeof onAllFail === 'function') onAllFail();
+        }
+      }
+
+      img.addEventListener('error', tryNext);
+      if (img.complete && img.naturalWidth === 0) {
+        tryNext();
+      }
+    }
+
+    setupImageFallback('bannerPhoto', ['banner-khilfa.jpeg', 'banner-khilfa.jpg']);
+    setupImageFallback('profilePhoto', ['foto-khilfa.jpeg', 'foto-khilfa.jpg'], () => {
+      const fallback = document.getElementById('profileFallback');
+      if (fallback) fallback.classList.remove('hidden');
+    });
+
+    let currentLang = 'id';
+    let activeProjectId = null;
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      writeSavedLang(lang);
+
+      const dict = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      const ctaLink = document.getElementById('ctaEmailLink');
+      if (ctaLink) ctaLink.href = dict.ctaHref;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.dataset.langBtn === lang;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('bg-blush-700', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('text-muted', !isActive);
+        btn.classList.toggle('font-medium', !isActive);
+      });
+
+      if (activeProjectId) openProjectModal(activeProjectId);
+    }
+
+    // Inisialisasi tahun, ikon, dan bahasa tersimpan
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    refreshIcons();
+    setLanguage(readSavedLang() === 'en' ? 'en' : 'id');
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Copy to Clipboard + Toast Feedback
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    async function copyText(text, messageKey) {
+      const dict = TRANSLATIONS[currentLang];
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+        }
+        showToast(dict[messageKey] || messageKey);
+      } catch {
+        showToast(dict.toastFail);
+      }
+    }
+
+    // Filter Aktivitas & Sorotan
+    document.querySelectorAll('.activity-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.activity-tab').forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-blush-700', 'text-white', 'font-semibold');
+          t.classList.add('bg-blush-50', 'text-muted', 'font-medium');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove('bg-blush-50', 'text-muted', 'font-medium');
+        btn.classList.add('bg-blush-700', 'text-white', 'font-semibold');
+
+        document.querySelectorAll('.activity-card').forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Klik & Keyboard trigger untuk kartu aktivitas yang membuka modal proyek
+    document.querySelectorAll('[data-project-trigger]').forEach((card) => {
+      const projectId = card.dataset.projectTrigger;
+      card.addEventListener('click', () => openProjectModal(projectId));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProjectModal(projectId);
+        }
+      });
+    });
+
+    // Filter Keahlian
+    document.querySelectorAll('.skill-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.skillTab;
+        document.querySelectorAll('.skill-tab').forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-blush-700', 'text-white', 'font-semibold');
+          t.classList.add('bg-blush-50', 'text-muted', 'font-medium');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove('bg-blush-50', 'text-muted', 'font-medium');
+        btn.classList.add('bg-blush-700', 'text-white', 'font-semibold');
+
+        document.querySelectorAll('.skill-pill').forEach((pill) => {
+          const show = target === 'all' || pill.dataset.skillGroup === target;
+          pill.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Project Detail Modal (sinkron dengan bahasa aktif)
+    const modal = document.getElementById('projectModal');
+    function openProjectModal(id) {
+      const entry = PROJECTS[id];
+      if (!entry || !modal) return;
+      activeProjectId = id;
+      const data = entry[currentLang] || entry.id;
+
+      document.getElementById('modalOrg').textContent = data.org;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalPeriod').textContent = data.period;
+      document.getElementById('modalSummary').textContent = data.summary;
+
+      const pointsEl = document.getElementById('modalPoints');
+      pointsEl.innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
+
+      const tagsEl = document.getElementById('modalTags');
+      tagsEl.innerHTML = data.tags
+        .map(
+          (tag) =>
+            `<span class="px-2.5 py-1 rounded-full bg-blush-50 border border-blush-100 text-blush-700 text-xs font-medium">${tag}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      refreshIcons();
+    }
+
+    function closeProjectModal() {
+      if (!modal) return;
+      activeProjectId = null;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+      });
+    }
+
+    // Progressive Scroll Reveal (hanya aktif jika IntersectionObserver tersedia)
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= window.innerHeight) {
+          el.classList.add('reveal-pending');
+          observer.observe(el);
+        }
+      });
+    }
+
+    // Active Navigation Highlight on Scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = Array.from(navLinks).map((link) =>
+      document.querySelector(link.getAttribute('href'))
+    );
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY + 120;
+        let currentIndex = -1;
+        sections.forEach((sec, idx) => {
+          if (sec && sec.offsetTop <= y) currentIndex = idx;
+        });
+        navLinks.forEach((link, idx) => {
+          link.classList.toggle('bg-blush-100', idx === currentIndex);
+          link.classList.toggle('text-blush-700', idx === currentIndex);
+        });
+      },
+      { passive: true }
+    );
+  </script>
+</body>
+</html>
